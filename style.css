@@ -1,0 +1,77 @@
+/* Palette */
+:root{--navy:#0b1d36;--ivory:#faf6ec;--gold:#c9ab72;--beige:#ece2d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 16px/1.7 Manrope,sans-serif;background:var(--ivory);color:var(--navy)}
+h1,h2,h3,blockquote,.brand,b,time{font-family:'Cormorant Garamond',serif;line-height:1.15}
+h1{font-size:clamp(3.2rem,8vw,6.5rem)}
+h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:2rem}
+h3{font-size:1.5rem}
+a{color:inherit}
+
+/* Glass navigation */
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:#0b1d36d9;backdrop-filter:blur(12px);color:var(--ivory)}
+.brand{font-size:1.5rem;text-decoration:none}
+nav{display:flex;gap:1.2rem;font-size:.85rem}
+nav a{text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a.active{border-color:var(--gold);color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--gold);color:inherit;padding:.4rem 1rem}
+
+/* Layout */
+section{padding:6rem 8vw}
+.dark{background:var(--navy);color:var(--ivory)}
+.soft{background:var(--beige)}
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:5vw}
+.split p{margin-bottom:1rem}
+.lead{font-size:1.3rem}
+
+/* Hero: drifting ruled-paper lines behind an arched portrait */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:4vw;background:repeating-linear-gradient(transparent 0 47px,#c9ab7222 47px 48px) var(--navy);animation:drift 12s linear infinite}
+@keyframes drift{to{background-position:0 480px}}
+.hero blockquote{font-size:1.8rem;color:var(--gold);margin:1.5rem 0 2rem}
+.arch{width:100%;max-width:420px;border-radius:999px 999px 0 0;border:1px solid var(--gold);padding:12px}
+.btn{display:inline-block;font:600 .9rem Manrope,sans-serif;padding:.8rem 1.4rem;margin:.3rem 0;border:1px solid var(--gold);background:var(--gold);color:var(--navy);text-decoration:none;cursor:pointer;transition:.3s}
+.ghost{background:transparent;color:var(--ivory)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0004}
+
+.stats{display:flex;flex-wrap:wrap;justify-content:space-around;gap:1rem;padding:2rem;border-bottom:1px solid var(--gold)}
+.stats b{font-size:3rem}
+
+/* Timelines, lists and cards */
+.line{list-style:none;border-left:1px solid var(--gold);max-width:760px}
+.line li{position:relative;padding:0 0 2rem 2rem}
+.line li::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;background:var(--gold);border-radius:50%}
+time{font-size:1.2rem;font-weight:600}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:1.3rem 0;border-top:1px solid var(--gold);transition:padding .3s}
+.rows li:hover{padding-left:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.award{padding:2.5rem 1.5rem;text-align:center;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;transition:.3s}
+.award:hover{background:var(--navy);color:var(--ivory);transform:translateY(-6px)}
+#gallery figure{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:1.5rem;background:linear-gradient(160deg,#294469,var(--navy));color:var(--ivory);text-align:center;transition:.3s}
+#gallery figure:hover{transform:scale(1.03)}
+#gallery span{font-size:4rem;margin:auto}
+.quote blockquote{font-size:1.5rem;margin-bottom:1rem}
+
+/* Contact form */
+address{font-style:normal;margin-bottom:1rem}
+form{padding:2rem;background:#ffffff0d;border:1px solid #c9ab7255}
+label{display:block;margin-bottom:1rem}
+input,textarea{display:block;width:100%;padding:.7rem;font:inherit;background:var(--ivory);border:0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 8vw;background:var(--beige)}
+
+/* Scroll reveal, applied only when JavaScript runs */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1.5rem 5vw;background:var(--navy)}
+ nav.open{display:flex}
+}
+@media(max-width:700px){
+ .hero,.split,.rows li{grid-template-columns:1fr}
+ .hero{padding-top:8rem}
+ .arch{margin:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
